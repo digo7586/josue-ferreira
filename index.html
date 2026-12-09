@@ -69,6 +69,8 @@
       .nav-links { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
       .nav-links a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--ink); padding: .4rem 0; }
       .nav-links a:hover { color: var(--yellow-dark); }
+      .nav-links a.active { color: var(--navy); }
+      .nav-links a.active span { border-bottom: 3px solid var(--yellow); padding-bottom: 2px; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
         font-weight: 700; font-size: .98rem; text-decoration: none;
@@ -352,11 +354,11 @@
 
           </a>
           <ul class="nav-links" id="navLinks">
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#servicos">Serviços</a></li>
-            <li><a href="#como-funciona">Como funciona</a></li>
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#contato">Contato</a></li>
+            <li><a href="#inicio"><span>Início</span></a></li>
+            <li><a href="#servicos"><span>Serviços</span></a></li>
+            <li><a href="#como-funciona"><span>Como funciona</span></a></li>
+            <li><a href="#sobre"><span>Sobre</span></a></li>
+            <li><a href="#contato"><span>Contato</span></a></li>
           </ul>
           <a class="btn btn-yellow btn-sm" href="https://wa.me/5519983214745?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20eletrodom%C3%A9stico." target="_blank" rel="noopener">
             Pedir orçamento
@@ -763,6 +765,31 @@
           window.addEventListener('scroll', pxOnScroll, { passive: true });
           window.addEventListener('resize', pxOnScroll);
           pxUpdate();
+        }
+
+        // Linha amarela no menu indicando a seção atual
+        var spyItems = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]')).map(function (a) {
+          return { link: a, sec: document.querySelector(a.getAttribute('href')) };
+        }).filter(function (item) { return item.sec; });
+        if (spyItems.length) {
+          var spyTicking = false;
+          var spyUpdate = function () {
+            var ref = window.innerHeight * 0.35;
+            var current = spyItems[0];
+            spyItems.forEach(function (item) {
+              if (item.sec.getBoundingClientRect().top <= ref) current = item;
+            });
+            spyItems.forEach(function (item) {
+              item.link.classList.toggle('active', item === current);
+            });
+            spyTicking = false;
+          };
+          var spyOnScroll = function () {
+            if (!spyTicking) { spyTicking = true; requestAnimationFrame(spyUpdate); }
+          };
+          window.addEventListener('scroll', spyOnScroll, { passive: true });
+          window.addEventListener('resize', spyOnScroll);
+          spyUpdate();
         }
         document.getElementById('ano').textContent = new Date().getFullYear();
       })();
