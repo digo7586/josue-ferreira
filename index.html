@@ -64,6 +64,7 @@
       .brand-text { line-height: 1.15; }
       .brand-text strong { display: block; font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; }
       .brand-text span { font-size: .72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+      .brand-logo { display: block; height: 46px; width: auto; }
       .nav-links { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
       .nav-links a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--ink); padding: .4rem 0; }
       .nav-links a:hover { color: var(--yellow-dark); }
@@ -334,13 +335,12 @@
       <div class="wrap">
         <nav class="nav" aria-label="Navegação principal">
           <a class="brand" href="#topo" aria-label="JF Soluções em Eletrodomésticos — início">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 9.8h-6.5L13 2z"/></svg>
-            </span>
-            <span class="brand-text">
-              <strong>JF</strong>
-              <span>Soluções em eletrodomésticos</span>
-            </span>
+            <svg class="brand-logo" width="208" height="46" viewBox="0 0 208 46" fill="none" role="img" aria-label="JF Soluções em Eletrodomésticos">
+              <rect x="0" y="1" width="44" height="44" rx="12" fill="#ffc21c"/>
+              <g transform="translate(9 9) scale(1.08)"><path d="M13 2 4.5 13.5H11L9.8 22 19 9.8h-6.5L13 2z" fill="#0d1f2d"/></g>
+              <text x="54" y="25" font-family="Sora, sans-serif" font-size="26" font-weight="800" letter-spacing="1" fill="#0d1f2d">JF</text>
+              <text x="54" y="41" font-family="Inter, sans-serif" font-size="8" font-weight="600" letter-spacing="1.1" fill="#5b6b78" textLength="148" lengthAdjust="spacingAndGlyphs">SOLUÇÕES EM ELETRODOMÉSTICOS</text>
+            </svg>
           </a>
           <ul class="nav-links" id="navLinks">
             <li><a href="#inicio">Início</a></li>
