@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://josue-ferreira.onrender.com/sitemap.xml
