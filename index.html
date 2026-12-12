@@ -329,11 +329,12 @@
       .equip-head h3 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; line-height: 1.15; margin: .6rem 0 .5rem; font-weight: 800; }
       .equip-head h3 .script { color: var(--yellow); font-size: 1.15em; }
       .equip-head p { margin: 0; color: #c7d5df; font-size: 1rem; }
-      .equip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; position: relative; }
+      .equip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; position: relative; }
       .equip-item {
-        display: flex; align-items: center; gap: .8rem; text-decoration: none; color: #fff;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center;
+        gap: .55rem; text-decoration: none; color: #fff; min-width: 0; overflow: hidden;
         background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
-        border-radius: 16px; padding: .85rem 1rem; min-height: 4.4rem;
+        border-radius: 16px; padding: .9rem .45rem .8rem;
         transition: transform .2s ease, background .2s ease, border-color .2s ease;
       }
       .equip-item:hover { transform: translateY(-3px); background: rgba(255,255,255,.11); border-color: rgba(255,194,28,.55); }
@@ -342,8 +343,8 @@
         width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff;
         box-shadow: 0 8px 18px rgba(0,0,0,.28);
       }
-      .equip-item strong { display: block; font-size: .98rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
-      .equip-item span.go { display: block; margin-top: .15rem; font-size: .8rem; font-weight: 700; color: var(--yellow); }
+      .equip-item > span:last-child { min-width: 0; max-width: 100%; }
+      .equip-item strong { display: block; font-size: .9rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
       .equip-foot { text-align: center; margin: 1.7rem 0 0; color: #c7d5df; font-size: .97rem; position: relative; }
       .equip-foot a { color: var(--yellow); font-weight: 800; text-decoration: none; }
       .equip-foot a:hover { text-decoration: underline; }
@@ -457,7 +458,6 @@
       @media (max-width: 980px) {
         .trust-box { grid-template-columns: repeat(2, 1fr); }
         .services { grid-template-columns: repeat(2, 1fr); }
-        .equip-grid { grid-template-columns: repeat(3, 1fr); }
         .foot-grid { grid-template-columns: 1fr 1fr; }
       }
       @media (max-width: 860px) {
@@ -503,9 +503,16 @@
         .trust-box { grid-template-columns: 1fr; padding: 1.2rem; }
         .trust { margin-top: -1.2rem; }
         .services { grid-template-columns: 1fr; }
-        .equip-grid { grid-template-columns: repeat(2, 1fr); }
-        .equip-panel { padding: 2rem 1.1rem 1.8rem; }
-        .equip-item { padding: .75rem .8rem; gap: .65rem; }
+        .equip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; }
+        .equip-panel { padding: 1.7rem .7rem 1.5rem; border-radius: 20px; }
+        .equip-head { margin-bottom: 1.2rem; }
+        .equip-head h3 { font-size: 1.35rem; }
+        .equip-head p { font-size: .88rem; }
+        .equip-item { padding: .65rem .25rem .6rem; gap: .4rem; border-radius: 13px; }
+        .equip-ic { width: 36px; height: 36px; }
+        .equip-ic svg { width: 18px; height: 18px; }
+        .equip-item strong { font-size: .68rem; line-height: 1.18; }
+        .equip-foot { font-size: .88rem; margin-top: 1.1rem; }
         .foot-grid { grid-template-columns: 1fr; gap: 1.6rem; }
         section.block { padding: 3.4rem 0; }
         .notice { flex-direction: column; }
@@ -710,65 +717,65 @@
           <div class="equip-panel" id="equipamentos">
             <div class="equip-head">
               <span class="kicker">Lista completa</span>
-              <h3>Todos os equipamentos que <span class="script">ele conserta</span></h3>
+              <h3>Todos os equipamentos que <span class="script">eu conserto</span></h3>
               <p>Não achou o seu aparelho nos destaques acima? Confira a lista completa — toque no equipamento e peça o orçamento direto no WhatsApp.</p>
             </div>
             <div class="equip-grid">
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20ventilador." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de ventiladores pelo WhatsApp">
                 <span class="equip-ic c-yellow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 10c-.6-3 .8-6 3.6-6.6C17.4 5 16.4 8.6 13.4 10.6"/><path d="M13.7 13.4c2.9.8 5.6-.4 6.4-3.1-1.4-1.6-5-.9-7 1.9"/><path d="M10.3 13.4c-2.3 2.1-2.7 5-1 6.9 2 .4 4.2-2.3 3.9-5.9"/><path d="M12 14v4M8.5 21h7"/></svg></span>
-                <span><strong>Ventiladores</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Ventiladores</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20liquidificador." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de liquidificadores pelo WhatsApp">
                 <span class="equip-ic c-blue" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.2 9.5a3 3 0 0 1-3 2.5h-1.6a3 3 0 0 1-3-2.5L7 3z"/><path d="M17 5.5h1.6a2 2 0 0 1 2 2v1"/><path d="M9 18h6l.7 3H8.3L9 18z"/><path d="M8.6 8.5h6.8"/></svg></span>
-                <span><strong>Liquidificadores</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Liquidificadores</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20micro-ondas." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de micro-ondas pelo WhatsApp">
                 <span class="equip-ic c-green" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="5.5" y="8" width="9.5" height="8" rx="1"/><path d="M18.5 8.5h.01M18.5 12h.01M18.5 15.5h.01"/></svg></span>
-                <span><strong>Micro-ondas</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Micro-ondas</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20uma%20air%20fryer." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de air fryer pelo WhatsApp">
                 <span class="equip-ic c-orange" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a7 5.5 0 0 1 14 0v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/><path d="M9 3.5h6M9.5 12.5h5M12 12.5v3"/></svg></span>
-                <span><strong>Air fryer</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Air fryer</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20ferro%20el%C3%A9trico." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de ferro elétrico pelo WhatsApp">
                 <span class="equip-ic c-purple" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5h16.5M4 17.5c5-1 6.5-3.4 8-6.5.9-1.9 2.4-3 4.5-3H20a1.5 1.5 0 0 1 1.5 1.5c0 4.5-3 8-8.5 8H4z"/><path d="M8.5 13.5c.8-2 2.2-3.4 4.2-4"/></svg></span>
-                <span><strong>Ferro elétrico</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Ferro elétrico</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20uma%20m%C3%A1quina%20de%20lavar." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de máquinas de lavar pelo WhatsApp">
                 <span class="equip-ic c-teal" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="13.5" r="4.5"/><path d="M8.5 13.5a3.5 3.5 0 0 1 7 0"/><path d="M8 5.8h.01M11 5.8h5"/></svg></span>
-                <span><strong>Máquinas de lavar</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Máquinas de lavar</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20purificador%20de%20%C3%A1gua." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de purificador de água pelo WhatsApp">
                 <span class="equip-ic c-blue" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5s5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-4 5.5-10 5.5-10z"/><path d="M9.5 13.5a2.6 2.6 0 0 0 2.5 2.7"/></svg></span>
-                <span><strong>Purificador de água</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Purificador de água</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20forno%20el%C3%A9trico." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de forno elétrico pelo WhatsApp">
                 <span class="equip-ic c-orange" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 8.5h17"/><rect x="7" y="11.5" width="10" height="5.5" rx="1"/><path d="M7 6.2h.01M10.5 6.2h.01M14 6.2h4"/></svg></span>
-                <span><strong>Forno elétrico</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Forno elétrico</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20uma%20chaleira%20el%C3%A9trica." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de chaleira elétrica pelo WhatsApp">
                 <span class="equip-ic c-yellow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h11l-1-9.5A4 4 0 0 0 12 8a4 4 0 0 0-4 3.5L6 21z"/><path d="M8 10.5 4.5 8l1.8 4.5"/><path d="M16.5 10a3.5 3.5 0 0 1 2 3.5c0 1.6-.8 2.8-2 3.5"/><path d="M9.5 5.5h5"/></svg></span>
-                <span><strong>Chaleira elétrica</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Chaleira elétrica</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20cooktop." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de cooktop pelo WhatsApp">
                 <span class="equip-ic c-navy" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2.2"/><circle cx="16" cy="10" r="2.2"/><circle cx="8" cy="15.5" r="1.6"/><circle cx="16" cy="15.5" r="1.6"/></svg></span>
-                <span><strong>Cooktop</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Cooktop</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20fog%C3%A3o%20el%C3%A9trico." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de fogão elétrico pelo WhatsApp">
                 <span class="equip-ic c-purple" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h15M5 8.5v11a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19.5v-11"/><circle cx="8.5" cy="5.5" r="1.7"/><circle cx="15.5" cy="5.5" r="1.7"/><rect x="8" y="12" width="8" height="5.5" rx="1"/><path d="M7.5 10.3h.01M12 10.3h.01M16.5 10.3h.01"/></svg></span>
-                <span><strong>Fogão elétrico</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Fogão elétrico</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20aspirador%20de%20p%C3%B3." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de aspirador de pó pelo WhatsApp">
                 <span class="equip-ic c-teal" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a7 4.5 0 0 1 14 0z"/><path d="M11 15.5c0-4 1.5-6.5 4.5-8.5l3.5-2.5"/><path d="M18 3.5l2.5 2.5-2 2"/><circle cx="8" cy="20" r=".6"/><circle cx="15" cy="20" r=".6"/></svg></span>
-                <span><strong>Aspirador de pó</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Aspirador de pó</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20uma%20centr%C3%ADfuga%20de%20roupa." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de centrífuga de roupa pelo WhatsApp">
                 <span class="equip-ic c-green" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l-1.2 15a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 4z"/><circle cx="12" cy="12.5" r="3.8"/><path d="M12 8.7a3.8 3.8 0 0 1 3.3 2M8.7 14.4a3.8 3.8 0 0 0 3.3 1.9"/></svg></span>
-                <span><strong>Centrífuga de roupa</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Centrífuga de roupa</strong></span>
               </a>
               <a class="equip-item" href="https://wa.me/5519983214745?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20conserto%20de%20um%20pequeno%20servi%C3%A7o%20el%C3%A9trico." target="_blank" rel="noopener" aria-label="Pedir orçamento de conserto de pequenos serviços elétricos pelo WhatsApp">
                 <span class="equip-ic c-navy" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19 9.8h-6.5L13 2z"/></svg></span>
-                <span><strong>Pequenos serviços elétricos</strong><span class="go">Pedir orçamento →</span></span>
+                <span><strong>Pequenos serviços elétricos</strong></span>
               </a>
             </div>
             <p class="equip-foot">Seu aparelho não está na lista? <a href="https://wa.me/5519983214745?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20se%20voc%C3%AA%20conserta%20o%20meu%20aparelho." target="_blank" rel="noopener">Pergunte no WhatsApp</a> — o Josue responde rapidamente.</p>
